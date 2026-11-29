@@ -2,8 +2,8 @@
 // CONFIGURATION — replace with your Supabase project values
 // after creating the project at https://supabase.com
 // ============================================================
-const SUPABASE_URL  = 'https://YOUR_PROJECT.supabase.co';
-const SUPABASE_ANON = 'YOUR_ANON_KEY';
+const SUPABASE_URL  = 'https://pzyaiqncrqglqomvswft.supabase.co';
+const SUPABASE_ANON = 'sb_publishable_i-eOeDtzU6OVzskesff3-Q_2VMfPT3g';
 
 // Admin password — change this to something private
 const ADMIN_PASSWORD = 'qisti2024';
