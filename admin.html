@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>قسطي — لوحة الطلبات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="admin-body">
+
+  <!-- LOGIN PAGE -->
+  <div id="loginPage" class="admin-login">
+    <div class="login-card">
+      <div class="logo" style="margin-bottom:24px; font-size:1.8rem;">قسطي <span class="logo-dot">•</span></div>
+      <h2 style="margin-bottom:8px;">لوحة الطلبات</h2>
+      <p style="color:var(--text-muted); margin-bottom:28px; font-size:0.95rem;">أدخل كلمة السر للدخول</p>
+      <form onsubmit="adminLogin(event)">
+        <div class="field">
+          <label for="adminPass">كلمة السر</label>
+          <input type="password" id="adminPass" placeholder="••••••••" dir="ltr" required autofocus />
+        </div>
+        <div id="loginError" class="form-error" style="display:none">كلمة السر غير صحيحة</div>
+        <button type="submit" class="btn btn-primary btn-full">دخول</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- DASHBOARD PAGE -->
+  <div id="dashboardPage" style="display:none">
+    <nav class="admin-nav">
+      <div class="container nav-inner">
+        <div class="logo">قسطي <span class="logo-dot">•</span> الطلبات</div>
+        <div style="display:flex; gap:12px; align-items:center;">
+          <span id="orderCount" style="color:var(--text-muted); font-size:0.9rem;"></span>
+          <button class="btn btn-outline" onclick="loadOrders()" style="padding:8px 16px; font-size:0.9rem;">🔄 تحديث</button>
+          <button class="btn btn-outline" onclick="adminLogout()" style="padding:8px 16px; font-size:0.9rem;">خروج</button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container" style="padding-top:32px; padding-bottom:60px;">
+
+      <!-- Stats -->
+      <div class="stats-row" id="statsRow">
+        <div class="stat-card">
+          <div class="stat-num" id="statTotal">—</div>
+          <div class="stat-label">إجمالي الطلبات</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="statNew">—</div>
+          <div class="stat-label">طلبات جديدة</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="statDone">—</div>
+          <div class="stat-label">مكتملة</div>
+        </div>
+      </div>
+
+      <!-- Filter -->
+      <div class="filter-bar">
+        <select id="filterStatus" onchange="renderTable()" class="filter-select">
+          <option value="">كل الطلبات</option>
+          <option value="new">جديد</option>
+          <option value="confirmed">مؤكد</option>
+          <option value="delivered">تم التوصيل</option>
+          <option value="cancelled">ملغي</option>
+        </select>
+        <input type="search" id="searchInput" oninput="renderTable()" placeholder="🔍 ابحث بالاسم أو الهاتف..." class="filter-search" />
+        <button class="btn btn-outline" onclick="exportCSV()" style="padding:8px 16px; font-size:0.9rem; white-space:nowrap;">⬇ تصدير CSV</button>
+      </div>
+
+      <!-- Table -->
+      <div class="table-wrap">
+        <div id="loadingMsg" style="text-align:center; padding:60px; color:var(--text-muted);">جاري التحميل…</div>
+        <table class="orders-table" id="ordersTable" style="display:none">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>التاريخ</th>
+              <th>الاسم</th>
+              <th>الهاتف</th>
+              <th>الولاية</th>
+              <th>العنوان</th>
+              <th>الملاحظات</th>
+              <th>الحالة</th>
+              <th>تغيير</th>
+            </tr>
+          </thead>
+          <tbody id="ordersBody"></tbody>
+        </table>
+        <div id="emptyMsg" style="display:none; text-align:center; padding:60px; color:var(--text-muted);">لا توجد طلبات</div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    // Run admin init after app.js loads
+    document.addEventListener('DOMContentLoaded', initAdmin);
+  </script>
+</body>
+</html>
