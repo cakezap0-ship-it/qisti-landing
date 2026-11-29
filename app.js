@@ -152,7 +152,24 @@ function showDashboard() {
   loadOrders();
 }
 
+async function loadDownloads() {
+  const el = document.getElementById('statDownloads');
+  try {
+    const res = await fetch('https://api.github.com/repos/cakezap0-ship-it/qisti-landing/releases');
+    if (!res.ok) throw new Error(res.status);
+    const releases = await res.json();
+    el.textContent = releases
+      .flatMap(r => r.assets)
+      .filter(a => a.name.endsWith('.zip'))
+      .reduce((sum, a) => sum + a.download_count, 0);
+  } catch (err) {
+    el.textContent = '؟';
+    console.error(err);
+  }
+}
+
 async function loadOrders() {
+  loadDownloads();
   document.getElementById('loadingMsg').style.display = 'block';
   document.getElementById('ordersTable').style.display = 'none';
   document.getElementById('emptyMsg').style.display   = 'none';
